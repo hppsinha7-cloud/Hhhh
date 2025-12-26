@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff6a88,#ffb6c1);
+  font-family: Arial, sans-serif;
+}
+
+.card{
+  background:white;
+  width:90%;
+  max-width:360px;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+h2{
+  color:#ff3f7f;
+}
+
+p{
+  color:#555;
+  font-size:16px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:15px;
+  background:#ff3f7f;
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  font-size:15px;
+}
+
+#cake{
+  font-size:80px;
+  margin:15px 0;
+  display:none;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+.sparkle{
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2 id="title">Hey Bestie 💖</h2>
+
+  <div id="cake">🎂</div>
+
+  <p id="text">
+    Ek chhota sa birthday surprise hai tumhare liye 🥺
+  </p>
+
+  <button id="btn" onclick="nextStep()">Tap karo 👆</button>
+</div>
+
+<script>
+let step = 0;
+
+function nextStep(){
+  step++;
+
+  if(step === 1){
+    title.innerHTML = "🎉 Happy Birthday 🎉";
+    text.innerHTML = "Aaj ka din sirf tumhara hai ✨";
+    btn.innerHTML = "Aage kya? 😳";
+  }
+  else if(step === 2){
+    text.innerHTML = "Pehle ek virtual cake 🎂";
+    btn.innerHTML = "Cake dikhao 😍";
+  }
+  else if(step === 3){
+    cake.style.display = "block";
+    text.innerHTML = "Cake pe tap karo 🎂<br>Candles bujhao 😌";
+    btn.innerHTML = "Blow candles 💨";
+  }
+  else if(step === 4){
+    cake.innerHTML = "🎉";
+    cake.classList.add("sparkle");
+    text.innerHTML = "Yaaay 🎊 Candles bujh gayi 😭💖";
+    btn.innerHTML = "Aur bolo 🥹";
+  }
+  else if(step === 5){
+    cake.style.display = "none";
+    title.innerHTML = "💖 Bestie Message 💖";
+    text.innerHTML =
+      "Tum meri zindagi ka sabse pyaara hissa ho 🤍<br><br>" +
+      "Tumhari hasi meri strength hai ✨<br>" +
+      "Hamesha khush rehna 😭💞";
+    btn.innerHTML = "Last 💌";
+  }
+  else{
+    title.innerHTML = "🎂 Once Again Happy Birthday 🎂";
+    text.innerHTML =
+      "Bas itna hi kehna tha 🥹<br><br>" +
+      "I am always with you 💖<br>" +
+      "Love you forever 🤍";
+    btn.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
